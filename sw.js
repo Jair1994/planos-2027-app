@@ -1,4 +1,4 @@
-const CACHE = "planos-2027-v2";
+const CACHE = "planos-2027-v3";
 const FILES = ["/planos-2027-app/", "/planos-2027-app/index.html", "/planos-2027-app/manifest.webmanifest", "/planos-2027-app/icon.svg"];
 self.addEventListener("install", event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))); self.clients.claim(); });
